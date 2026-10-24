@@ -57,6 +57,26 @@ void Console::UnregisterCommand(const char* name)
     }
 }
 
+void TeleportCommand(ConsoleContext& cc)
+{
+    auto stream = cc.stream();
+    std::string playerName;
+    float x, y, z = 0.f;
+
+    stream >> playerName >> x >> y >> z;
+
+    ServerPlayer* player = ServerGameContext::Get()->GetPlayerManager()->GetPlayer(playerName.c_str());
+    if (player == nullptr)
+    {
+        cc << "Couldn't find player " << playerName;
+        return;
+    }
+    
+    LinearTransform trans(x, y, z);
+
+    bool success = player->Teleport(trans);
+}
+
 void ExtentDebug(ConsoleContext& cc)
 {
     ServerPlayer* serverPlayer = ServerGameContext::Get()->GetPlayerManager()->m_players[0];
@@ -155,8 +175,9 @@ Console::Console()
     RegisterConsoleCommand(&IncreaseChargeAmount, "IncreaseCharges", "<Player> <NumCharges>");
     RegisterConsoleCommand(&LoadLevelCommand, "LoadLevel", "<LevelPath> <GameMode>");
     RegisterConsoleCommand(&SetTeamCommand, "SetTeam", "<Player> <Team>");
-    RegisterConsoleCommand(&TestCommand, "Test", "");
     RegisterConsoleCommand(&PrintPlayerManagers, "PrintPlayerManagers", "");
+    RegisterConsoleCommand(&TeleportCommand, "Teleport", "<player> <x> <y> <z>");
+    RegisterConsoleCommand(&TestCommand, "Test", "");
 }
 
 void Console::EnqueueCommand(const char* cmd)

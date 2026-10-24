@@ -98,6 +98,52 @@ TypeObject* ServerPlayer::GetExtent(const char* name)
     return nullptr;
 }
 
+bool ServerPlayer::IsAI()
+{
+    return *(reinterpret_cast<uint8_t*>(this) + 0x2BA8) != 0;
+}
+
+uint32_t ServerPlayer::GetTeam()
+{
+    return *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(this) + 0x2BAC);
+}
+
+ServerCharacterEntity* ServerPlayer::GetCharacterEntity()
+{
+    return *reinterpret_cast<ServerCharacterEntity**>(reinterpret_cast<uintptr_t>(this) + 0x2C88);
+}
+
+ServerVehicleEntity* ServerPlayer::GetVehicleEntity()
+{
+    return reinterpret_cast<ServerVehicleEntity*>(GetVehicle());
+}
+
+bool ServerPlayer::Teleport(const LinearTransform& transform)
+{
+    if (IsInVehicle())
+    {
+        if (ServerVehicleEntity* vehicle = GetVehicleEntity())
+        {
+            vehicle->Teleport(transform);
+        }
+    }
+    else if (ServerCharacterEntity* character = GetCharacterEntity())
+    {
+        character->Teleport(transform, 0);
+    }
+    else
+    {
+        return false;
+    }
+
+    return true;
+}
+
+void ServerVehicleEntity::Teleport(const LinearTransform& transform)
+{
+    GameComponentEntity_externalSetWorldTransform(this, transform, false);
+}
+
 const char* TypeInfo::getName() const
 { 
 	return typeInfoData->name; 
@@ -146,7 +192,7 @@ ServerPlayer* ServerPlayerManager::GetPlayer(const char* name)
 {
     for (const auto& player : m_players)
     {
-        if (player->m_isAIPlayer)
+        if (player->IsAI())
         {
             continue;
         }
@@ -166,7 +212,7 @@ ServerPlayer* ServerPlayerManager::GetSpectator(const char* name)
 {
     for (const auto& player : m_spectators)
     {
-        if (player->m_isAIPlayer)
+        if (player->IsAI())
         {
             continue;
         }
@@ -186,7 +232,7 @@ ServerPlayer* ServerPlayerManager::GetPlayer(uint64_t id, bool includeAI)
 {
     for (const auto& player : m_players)
     {
-        if (!includeAI && player->m_isAIPlayer)
+        if (!includeAI && player->IsAI())
         {
             continue;
         }
@@ -206,7 +252,7 @@ ServerPlayer* ServerPlayerManager::GetSpectator(uint64_t id)
 {
     for (const auto& player : m_spectators)
     {
-        if (player->m_isAIPlayer)
+        if (player->IsAI())
         {
             continue;
         }

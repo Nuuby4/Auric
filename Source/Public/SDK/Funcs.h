@@ -22,4 +22,7 @@ TL_DECLARE_FUNC(0x143CD4180, __int64, ServerPeer_ConnectionForPlayer, __int64 in
 TL_DECLARE_FUNC(0x143CB0C50, ServerPlayer*, ServerPlayerManager_createPlayer, ServerPlayerManager* playerManager, uint64_t playerId, uint32_t localPlayerId, uint32_t connectionId, bool isSpectator);
 TL_DECLARE_FUNC(0x143CAE830, void, ServerPlayerManager_addPlayer, ServerPlayerManager* playerManager, ServerPlayer* player, const char* nickname);
 TL_DECLARE_FUNC(0x143CB1CB0, void, ServerPlayerManager_deletePlayer, ServerPlayerManager* playerManager, ServerPlayer* player);
+
+TL_DECLARE_FUNC(0x143BDD950, __int64, GameComponentEntity_externalSetWorldTransform, TypeObject* inst, const LinearTransform& transform, bool external);
+
 } // namespace Kyber

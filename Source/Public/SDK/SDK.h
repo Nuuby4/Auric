@@ -880,10 +880,34 @@ struct ServerSpawnOverrides
     __int64 peerCreator;
 };
 
-struct ServerCharacter
+class SpatialEntity : public EntityBase
 {
+public:
+    // @TODO 
+};
+
+class ComponentEntity : public SpatialEntity
+{
+public:
+    // @TODO
+};
+
+class LinearTransform;
+class ServerCharacterEntity : public ComponentEntity
+{
+public:
     void* vtable;
     char pad_0000[0x7B8];
+
+    AU_DECLARE_GAMEMEMBERFUNC(0x143C9F4C0, void, Teleport, (transform, a3), const LinearTransform& transform, bool a3);
+};
+
+class ServerVehicleEntity : public ComponentEntity
+{
+public:
+    void* vtable;
+
+    void Teleport(const LinearTransform& transform);
 };
 
 #define AU_DECLARE_SERVERPLAYEREXTENT(name)                                                                                                \
@@ -901,12 +925,6 @@ public:
     char* m_name;                           // 0x0018
     char pad_0020[0x14];                    // 0x0020
     uint64_t m_id;                          // 0x0034
-    char pad_003C[0x2B68];                  // 0x2B9C
-    bool m_isAIPlayer;                      // 0x2BA8
-    char pad_0003[0x3];
-    uint32_t m_teamId;                      // 0x2BAC
-    char pad_0004[0xD8];
-    ServerCharacter* m_serverCharacter;     // 0x2C88
 
     void LogExtents();
     TypeObject* GetExtent(const char* name);
@@ -916,7 +934,18 @@ public:
         return reinterpret_cast<ServerPlayerExtent*>(reinterpret_cast<uintptr_t>(this) + registrar->offset);
     }
 
+    bool IsAI();
+    uint32_t GetTeam(); 
+    ServerCharacterEntity* GetCharacterEntity();
+    ServerVehicleEntity* GetVehicleEntity();
+
+    bool Teleport(const LinearTransform& transform);
+
     AU_DECLARE_GAMEMEMBERFUNC(0x143CBE6F0, void, SetTeam, (teamId), int teamId)
+    AU_DECLARE_GAMEMEMBERFUNC(0x143CB2090, void, SetInputEnabled, (inputAction, enabled), int inputAction, bool enabled)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CB5D20, bool, IsAlive)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CB40F0, bool, IsInVehicle)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CC0080, TypeObject*, GetVehicle)
 
     AU_DECLARE_SERVERPLAYEREXTENT(ForceCardServerPlayerExtent)
     AU_DECLARE_SERVERPLAYEREXTENT(OnlineServerPlayerExtent)
