@@ -6,8 +6,8 @@
 
 namespace Kyber
 {
-static void** g_realmContext = (void**)0x142AC3D68;
-TL_DECLARE_FUNC(0x143A34B30, void*, RealmContext_setCurrentContext, void* context);
+static void** g_realmContext = (void**)0x142AC2D68;
+TL_DECLARE_FUNC(0x14086DA80, void*, RealmContext_setCurrentContext, void* context);
 
 AU_IMPLEMENT_ENTITY_OVERRIDE(ConsoleCommandTriggerEntity, ConsoleCommandTriggerEntityData);
 

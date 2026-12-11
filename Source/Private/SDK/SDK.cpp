@@ -8,16 +8,15 @@
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x1444EEDD0, bool, ForceCard_IncreaseChargeCount, ForceCardSlot* slot, int numCharges)
-TL_DECLARE_FUNC(0x144500E80, uint64_t, ForceCard_SyncChargeCount, void* a, int unk)
-TL_DECLARE_FUNC(0x14444B100, void, OnlinePlayerExtent_SetPartner, void* inst, uint64_t id, bool unk)
-TL_DECLARE_FUNC(0x145565500, __int64, ClientPersistenceExtentUpdatedMessage_ctor, void* msgArena);
+TL_DECLARE_FUNC(0x14125D6A0, bool, ForceCard_IncreaseChargeCount, ForceCardSlot* slot, int numCharges)
+TL_DECLARE_FUNC(0x14126DF10, uint64_t, ForceCard_SyncChargeCount, void* a, int unk)
+TL_DECLARE_FUNC(0x1411C9310, void, OnlinePlayerExtent_SetPartner, void* inst, uint64_t id, bool unk)
 
-PlayerExtentRegistration* ForceCardServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C3F38);
-PlayerExtentRegistration* OnlineServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C3B48);
-PlayerExtentRegistration* PersistenceServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C3C18);
+PlayerExtentRegistration* ForceCardServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C2F38);
+PlayerExtentRegistration* OnlineServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C2B48);
+PlayerExtentRegistration* PersistenceServerPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C2C18);
 
-PlayerExtentRegistration* PersistenceClientPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C3BE0);
+PlayerExtentRegistration* PersistenceClientPlayerExtent::s_registration = reinterpret_cast<PlayerExtentRegistration*>(0x1427C2BE0);
 
 void ForceCardServerPlayerExtent::IncreaseChargeCount(int numCharges)
 {
@@ -52,7 +51,7 @@ void OnlineServerPlayerExtent::SetPartner(ServerPlayer* newPartner)
 void ClientPlayer::LogExtents()
 {
     KYBER_LOG(LogLevel::Info, "----BEGIN CLIENT PLAYER EXTENT DEBUG----");
-    PlayerExtentRegistration* reg = *(PlayerExtentRegistration**)0x142AEA880;
+    PlayerExtentRegistration* reg = *(PlayerExtentRegistration**)0x142AE9880;
     while (reg)
     {
         if (reg->typeName != nullptr)
@@ -68,7 +67,7 @@ void ClientPlayer::LogExtents()
 void ServerPlayer::LogExtents()
 {
     KYBER_LOG(LogLevel::Info, "----BEGIN SERVER PLAYER EXTENT DEBUG----");
-    PlayerExtentRegistration* reg = *(PlayerExtentRegistration**)0x142C24110;
+    PlayerExtentRegistration* reg = *(PlayerExtentRegistration**)0x142C23110;
     while (reg)
     {
         if (reg->typeName != nullptr)
@@ -82,7 +81,7 @@ void ServerPlayer::LogExtents()
 
 TypeObject* ServerPlayer::GetExtent(const char* name)
 {
-    PlayerExtentRegistration* reg = (PlayerExtentRegistration*)0x142AEA880;
+    PlayerExtentRegistration* reg = (PlayerExtentRegistration*)0x142C23110;
     while (reg)
     {
         TypeObject* extent = (TypeObject*)((__int64)this + reg->offset);

@@ -26,10 +26,10 @@ public:
     }
 };
 
-#define FB_CLIENT_ARENA (reinterpret_cast<MemoryArena*>(0x142A3B390))
-#define FB_SERVER_ARENA (reinterpret_cast<MemoryArena*>(0x142A3CEB0))
-#define FB_STATIC_ARENA (reinterpret_cast<MemoryArena*>(0x142A3A140))
-#define FB_GLOBAL_ARENA (reinterpret_cast<MemoryArena*>(0x142A3A120))
+#define FB_CLIENT_ARENA (reinterpret_cast<MemoryArena*>(0x142A3A390))
+#define FB_SERVER_ARENA (reinterpret_cast<MemoryArena*>(0x142A3BEB0))
+#define FB_STATIC_ARENA (reinterpret_cast<MemoryArena*>(0x142A39140))
+#define FB_GLOBAL_ARENA (reinterpret_cast<MemoryArena*>(0x142A39120))
 
 //void* operator new(size_t size, Kyber::MemoryArena* arena);
 //void* operator new[](size_t size, Kyber::MemoryArena* arena);

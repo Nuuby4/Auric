@@ -42,7 +42,7 @@ struct DataContext
     {}
 };
 
-TL_DECLARE_FUNC(0x143A48FB0, void, DataContext_ctor, void* entityBus, DataContext* dcOut);
+TL_DECLARE_FUNC(0x14087BAC0, void, DataContext_ctor, void* entityBus, DataContext* dcOut);
 
 class CacheData
 {
@@ -102,10 +102,10 @@ struct PropertyWriterBase
     }
 };
 
-TL_DECLARE_FUNC(0x143342000, void, DataBus_CreateFieldOverride, const void* bus, PropertyWriterBase* inst, const DataContainer* data,
+TL_DECLARE_FUNC(0x1401E2510, void, DataBus_CreateFieldOverride, const void* bus, PropertyWriterBase* inst, const DataContainer* data,
     int fieldNameHash, const TypeInfo* typeInfo, const void* defaultValue, bool writeValue);
-TL_DECLARE_FUNC(0x14330B8B0, void*, PropertyRefWriterBase_set, CacheData* cache, const void* value, bool callListeners);
-TL_DECLARE_FUNC(0x14330C470, void, PropertyReaderBase_set, PropertyReaderBase* inst, const DataContext* dc, const DataContainer* data,
+TL_DECLARE_FUNC(0x1401B0A20, void*, PropertyRefWriterBase_set, CacheData* cache, const void* value, bool callListeners);
+TL_DECLARE_FUNC(0x1401B1450, void, PropertyReaderBase_set, PropertyReaderBase* inst, const DataContext* dc, const DataContainer* data,
     int fieldNameHash, const TypeInfo* typeInfo, const void* defaultValue);
 
 template<typename T>

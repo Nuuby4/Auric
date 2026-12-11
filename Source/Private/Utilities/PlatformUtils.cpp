@@ -8,7 +8,7 @@
 #include <streambuf>
 #include <string>
 
-#define OFFSET_EXECUTIONCONTEXT_GETNATIVEDATAPATH 0x1401FDEC0
+#define OFFSET_EXECUTIONCONTEXT_GETNATIVEDATAPATH 0x1401BC0B0
 
 namespace Kyber
 {

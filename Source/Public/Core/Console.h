@@ -16,7 +16,7 @@ namespace Kyber
 {
 
 typedef fastdelegate::FastDelegate<void(const char*)> ExecuteConsoleCommandCallback_t;
-TL_DECLARE_FUNC(0x143336A90, void, Console_enqueueCommand, const char* cmdString, ExecuteConsoleCommandCallback_t callback);
+TL_DECLARE_FUNC(0x1401D7BF0, void, Console_enqueueCommand, const char* cmdString, ExecuteConsoleCommandCallback_t callback);
 
 class ConsoleStream
 {

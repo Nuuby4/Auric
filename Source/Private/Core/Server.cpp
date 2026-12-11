@@ -20,12 +20,12 @@
 #include <stdio.h>
 #include <thread>
 
-#define OFFSET_SERVER_CONSTRUCTOR HOOK_OFFSET(0x143C3D3C0)
-#define OFFSET_SERVER_START HOOK_OFFSET(0x143C466F0)
-#define OFFSET_CREATESERVERBACKEND HOOK_OFFSET(0x1441B0470)
-#define OFFSET_APPLY_SETTINGS HOOK_OFFSET(0x14334AE20)
+#define OFFSET_SERVER_CONSTRUCTOR HOOK_OFFSET(0x140A53D80)
+#define OFFSET_SERVER_START HOOK_OFFSET(0x140A5C960)
+#define OFFSET_CREATESERVERBACKEND HOOK_OFFSET(0x140F5FB80)
+#define OFFSET_APPLY_SETTINGS HOOK_OFFSET(0x1402012B0)
+#define OFFSET_SERVERUPDATEGAME HOOK_OFFSET(0x140A5DDB0)
 
-#define OFFSET_SERVERUPDATEGAME HOOK_OFFSET(0x143C47BB0)
 namespace Kyber
 {
 Server::Server()
@@ -72,7 +72,7 @@ void Server::Start(const char* level, const char* mode, int maxPlayers, SocketSp
 
 void InitLevelSetup(LevelSetup* levelSetup, const char* level, const char* mode, const char* startPoint)
 {
-    KYBER_LOG(LogLevel::Debug,
+    KYBER_LOG(LogLevel::Info,
         "[Server] Loading Level '" << level << "' with mode '" << (mode ? mode : "none") << "' and startpoint '" << startPoint << "'");
 
     LevelSetup_ctor(levelSetup);
@@ -156,7 +156,7 @@ void ServerUpdateGameHk(void* inst, const void* params)
 HookTemplate server_hook_offsets[] = {
     { OFFSET_SERVER_CONSTRUCTOR, ServerCtorHk },
     { OFFSET_SERVER_START, ServerStartHk },
-    { OFFSET_APPLY_SETTINGS, SettingsManagerApplyHk },
+    //{ OFFSET_APPLY_SETTINGS, SettingsManagerApplyHk },
     { OFFSET_CREATESERVERBACKEND, CreateServerBackendHk },
     { OFFSET_SERVERUPDATEGAME, ServerUpdateGameHk},
 };
@@ -187,10 +187,10 @@ void Server::DisableGameHooks()
 void Server::InitializeGamePatches()
 {
     BYTE ptch[] = { 0xB9, 0x01, 0x00, 0x00, 0x00 };
-    MemoryUtils::Patch((void*)0x143A9C8BE, (void*)ptch, sizeof(ptch));
+    //MemoryUtils::Patch((void*)0x1408CF224, (void*)ptch, sizeof(ptch));
 
     BYTE ptch2[] = { 0x90, 0x90 };
-    MemoryUtils::Patch((void*)(0x143A9C8BE + 0x5), (void*)ptch2, sizeof(ptch2));
+    //MemoryUtils::Patch((void*)(0x1408CF224 + 0x5), (void*)ptch2, sizeof(ptch2));
 }
 
 void Server::Initialize()

@@ -242,7 +242,7 @@ struct ClientLobbyInformation
 
     static ClientLobbyInformation* Get()
     { 
-        return *(ClientLobbyInformation**)0x142CDE3A0;
+        return *(ClientLobbyInformation**)0x142CDD3A0;
     }
 };
 
@@ -262,7 +262,7 @@ public:
     static GameClient* Get()
     {
         return *reinterpret_cast<GameClient**>(
-            *reinterpret_cast<uintptr_t*>(reinterpret_cast<uintptr_t (*)()>(0x143B9F260)() + 0x38) + 0x20);
+            *reinterpret_cast<uintptr_t*>(reinterpret_cast<uintptr_t (*)()>(0x1409C1D90)() + 0x38) + 0x20);
     }
 };
 
@@ -308,7 +308,7 @@ public:
     bool ownedByMessageManager;
     char pad_0028[3];
 private:
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1432FCFD0, void*, Ctor)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401A2EB0, void*, Ctor)
 }; // Size: 0x30
 
 typedef int32_t EventId;
@@ -330,7 +330,7 @@ public:
     {}
 
     TypeInfo* getType() const override
-    { return (TypeInfo*)0x142F95420; }
+    { return (TypeInfo*)0x142F94420; }
 
     bool Is(const char* event) const
     { 
@@ -729,10 +729,10 @@ public:
     FBBitArray(uint32_t bitCount, void* arena = nullptr);
     virtual ~FBBitArray() = default;
 
-    AU_DECLARE_GAMEMEMBERFUNC(0x143364CD0, void*, Init, (bitCount, arena), uint32_t bitCount, void* arena)
-    AU_DECLARE_GAMEMEMBERFUNC(0x143360BB0, void*, Destroy, (arena), void* arena)
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143365D20, void, Reset)
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143366100, void, SetAllBits)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1402032E0, void*, Init, (bitCount, arena), uint32_t bitCount, void* arena)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1401FF930, void*, Destroy, (arena), void* arena)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140204200, void, Reset)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1402045B0, void, SetAllBits)
 
     uint32_t* m_bits;       // 0x08
     uint32_t m_defaultBits; // 0x10
@@ -740,7 +740,7 @@ public:
     int32_t m_dwordCount;   // 0x18
 
 private:
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1433605E0, void*, Ctor)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x1401FF380, void*, Ctor)
 }; // Size: 0x20
 
 class PlayerExtent : public TypeObject
@@ -827,12 +827,12 @@ public:
     uint32_t m_unk;         // 0x44
 
 
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445BA30, void, SetRank, (rank), uint32_t rank)
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445B940, void, SetKills, (kills), uint32_t kills)
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445B8F0, void, SetDeaths, (deaths), uint32_t deaths)
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445BA60, void, SetScore, (score), uint32_t score)
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445BA00, void, SetAssists, (assists), uint32_t assists) // maybe
-    AU_DECLARE_GAMEMEMBERFUNC(0x14445B8B0, void, SetUnk, (something), uint32_t something)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D8990 , void, SetRank, (rank), uint32_t rank)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D88D0, void, SetKills, (kills), uint32_t kills)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D88A0, void, SetDeaths, (deaths), uint32_t deaths)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D89B0, void, SetScore, (score), uint32_t score)
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D8970, void, SetAssists, (assists), uint32_t assists) // maybe
+    AU_DECLARE_GAMEMEMBERFUNC(0x1411D8880, void, SetUnk, (something), uint32_t something)
 };
 
 class ServerSoldierPlayerExtent : public ServerPlayerExtent
@@ -896,8 +896,6 @@ class LinearTransform;
 class ServerCharacterEntity : public ComponentEntity
 {
 public:
-    void* vtable;
-    char pad_0000[0x7B8];
 
     AU_DECLARE_GAMEMEMBERFUNC(0x143C9F4C0, void, Teleport, (transform, a3), const LinearTransform& transform, bool a3);
 };
@@ -905,7 +903,6 @@ public:
 class ServerVehicleEntity : public ComponentEntity
 {
 public:
-    void* vtable;
 
     void Teleport(const LinearTransform& transform);
 };
@@ -941,11 +938,11 @@ public:
 
     bool Teleport(const LinearTransform& transform);
 
-    AU_DECLARE_GAMEMEMBERFUNC(0x143CBE6F0, void, SetTeam, (teamId), int teamId)
-    AU_DECLARE_GAMEMEMBERFUNC(0x143CB2090, void, SetInputEnabled, (inputAction, enabled), int inputAction, bool enabled)
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CB5D20, bool, IsAlive)
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CB40F0, bool, IsInVehicle)
-    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x143CC0080, TypeObject*, GetVehicle)
+    AU_DECLARE_GAMEMEMBERFUNC(0x140ACBED0, void, SetTeam, (teamId), int teamId)
+    AU_DECLARE_GAMEMEMBERFUNC(0x140AC1670, void, SetInputEnabled, (inputAction, enabled), int inputAction, bool enabled)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140AC4EF0, bool, IsAlive)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140AC3550, bool, IsInVehicle)
+    AU_DECLARE_GAMEMEMBERFUNC_NOARGS(0x140ACD4A0, TypeObject*, GetVehicle)
 
     AU_DECLARE_SERVERPLAYEREXTENT(ForceCardServerPlayerExtent)
     AU_DECLARE_SERVERPLAYEREXTENT(OnlineServerPlayerExtent)
@@ -987,7 +984,7 @@ public:
 
     static ServerGameContext* Get()
     { 
-        return *(ServerGameContext**)0x142C20A00;
+        return *(ServerGameContext**)0x142C1FA00;
     }
 
     ServerPlayerManager* GetPlayerManager()
@@ -1079,7 +1076,7 @@ public:
 
     static ClientGameContext* Get()
     { 
-        return *(ClientGameContext**)0x142AE8080;
+        return *(ClientGameContext**)0x142AE7080;
     }
 };
 

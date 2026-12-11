@@ -13,7 +13,7 @@
 
 namespace eastl
 {
-EmptyString gEmptyString = *reinterpret_cast<EmptyString*>(0x14281CB20);
+EmptyString gEmptyString = *reinterpret_cast<EmptyString*>(0x14281BB20);
 
 void AssertionFailure(const char* expression)
 {

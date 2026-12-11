@@ -5,8 +5,8 @@
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x1433151D0, DebugRenderer*, DebugRenderer_GetCurrent);
-TL_DECLARE_FUNC(0x143317710, void, DebugRenderer_draw2dText, DebugRenderer* inst, int x, int y, const char* text, Color32 color, float scale);
+TL_DECLARE_FUNC(0x1401B9520, DebugRenderer*, DebugRenderer_GetCurrent);
+TL_DECLARE_FUNC(0x1401BB690, void, DebugRenderer_draw2dText, DebugRenderer* inst, int x, int y, const char* text, Color32 color, float scale);
 
 DebugRenderer* DebugRenderer::Get()
 { 

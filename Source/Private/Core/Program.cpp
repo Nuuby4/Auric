@@ -21,9 +21,9 @@
 #include <chrono>
 #include <thread>
 
-#define OFFSET_GET_SETTINGS_OBJECT HOOK_OFFSET(0x143363D80)
-#define OFFSET_MESSAGEMANAGERDISPATCHMESSAGE HOOK_OFFSET(0x1432FF410)
-#define OFFSET_SETTINGS_CTR HOOK_OFFSET(0x143363EE0)
+#define OFFSET_GET_SETTINGS_OBJECT HOOK_OFFSET(0x140202590)
+#define OFFSET_MESSAGEMANAGERDISPATCHMESSAGE HOOK_OFFSET(0x1432FF6E0)
+#define OFFSET_SETTINGS_CTR HOOK_OFFSET(0x1402024E0)
 
 Kyber::Program* g_program;
 
@@ -180,17 +180,16 @@ HookTemplate program_hook_offsets[] = {
     { OFFSET_GET_SETTINGS_OBJECT, GetSettingsObjectHk }, 
     { OFFSET_MESSAGEMANAGERDISPATCHMESSAGE, MessageManagerDispatchMessageHk },
     // @TODO move to Persistence Manager
-    { HOOK_OFFSET(0x143CBE770), ServerPlayerSetUnlocksHk }
-};
+    { HOOK_OFFSET(0x140ACBF40), ServerPlayerSetUnlocksHk } };
 
 void Program::InitializeGamePatches()
 {
     BYTE alwaysTruePatch[6] = { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 };
-    MemoryUtils::Patch((void*)0x143338021, alwaysTruePatch, sizeof(alwaysTruePatch)); // Enable All Console Commands
-    MemoryUtils::Patch((void*)0x143362261, alwaysTruePatch, sizeof(alwaysTruePatch)); // Expose Hidden Settings to Console
+    MemoryUtils::Patch((void*)0x1401D8FC1, alwaysTruePatch, sizeof(alwaysTruePatch)); // Enable All Console Commands
+    MemoryUtils::Patch((void*)0x140200BEC, alwaysTruePatch, sizeof(alwaysTruePatch)); // Expose Hidden Settings to Console
 
     BYTE alwaysFalsePatch[2] = { 0xEB, 0x0F };
-    MemoryUtils::Patch((void*)0x1432F28C6, alwaysFalsePatch, sizeof(alwaysFalsePatch)); // Allow Multiple Game Instances 
+    MemoryUtils::Patch((void*)0x14019BFB0, alwaysFalsePatch, sizeof(alwaysFalsePatch)); // Allow Multiple Game Instances 
 }
 
 void Program::InitializeConsole()

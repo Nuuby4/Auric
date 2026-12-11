@@ -14,8 +14,8 @@ namespace Kyber
 {
 #define SINGLE_ARG(...) __VA_ARGS__
 
-TL_DECLARE_FUNC(0x14334B160, void, ConsoleRegistry_registerConsoleMethods, const char* groupName, ConsoleMethod* methods, int count);
-TL_DECLARE_FUNC(0x14334C370, SINGLE_ARG(eastl::fixed_vector<InstanceMethod, 128>&), ConsoleRegistry_getInstanceMethods);
+TL_DECLARE_FUNC(0x1401EB130, void, ConsoleRegistry_registerConsoleMethods, const char* groupName, ConsoleMethod* methods, int count);
+TL_DECLARE_FUNC(0x1401EC2B0, SINGLE_ARG(eastl::fixed_vector<InstanceMethod, 128>&), ConsoleRegistry_getInstanceMethods);
 
 void Console::RegisterConsoleCommand(StaticConsoleMethodPtr_t func, const char* name, const char* description)
 {

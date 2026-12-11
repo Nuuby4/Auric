@@ -27,8 +27,8 @@ void operator delete(void* ptr, Kyber::MemoryArena* arena)
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x143330CA0, void*, MemoryArena_alloc, MemoryArena* arena, size_t size, size_t alignment);
-TL_DECLARE_FUNC(0x143331830, void, MemoryArena_free, MemoryArena* arena, void* mem);
+TL_DECLARE_FUNC(0x1401D2400, void*, MemoryArena_alloc, MemoryArena* arena, size_t size, size_t alignment);
+TL_DECLARE_FUNC(0x1401D2E20, void, MemoryArena_free, MemoryArena* arena, void* mem);
 
 void* MemoryArena::alloc(size_t size, size_t align)
 {

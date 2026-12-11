@@ -11,13 +11,13 @@
 
 #include <iostream>
 
-#define ENTITYFACTORY_INTERNALCREATEENTITY HOOK_OFFSET(0x143A68CC0)
+#define ENTITYFACTORY_INTERNALCREATEENTITY HOOK_OFFSET(0x14089EE60)
 
 namespace Kyber
 {
-TL_DECLARE_FUNC(0x143BED980, NativeEntity*, DefaultEntityCreator_ConsoleCommandEntity_Create, void* entityCreator, void* creationInfo)
-TL_DECLARE_FUNC(0x143A4A870, void, EntityBus_FireEvent, void* inst, const DataContainer* data, const int eventHash);
-TL_DECLARE_FUNC(0x143307D80, void*, PropertyReaderBaseGetHk, const PropertyReaderBase* inst);
+TL_DECLARE_FUNC(0x140A0AC70, NativeEntity*, DefaultEntityCreator_ConsoleCommandEntity_Create, void* entityCreator, void* creationInfo)
+TL_DECLARE_FUNC(0x140883000, void, EntityBus_FireEvent, void* inst, const DataContainer* data, const int eventHash);
+TL_DECLARE_FUNC(0x1401AD220, void*, PropertyReaderBaseGetHk, const PropertyReaderBase* inst);
 
 const void* PropertyReaderBase::Get() const
 {
@@ -189,7 +189,7 @@ void EntityManager::UpdateEntities(Realm realm, const void* params)
 
 void EntityManager::RegisterNativeTypeInfo()
 {
-    TypeInfo* firstTypeInfo = (TypeInfo*)0x1430703F0;
+    TypeInfo* firstTypeInfo = (TypeInfo*)0x14306F3F0;
     for (TypeInfo* info = firstTypeInfo; info; info = info->next)
     {
         m_nativeTypeInfo[info->getName()] = info;
